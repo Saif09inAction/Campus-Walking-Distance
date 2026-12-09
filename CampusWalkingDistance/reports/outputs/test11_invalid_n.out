@@ -1,0 +1,118 @@
+
+============================================================
+                  CASE STUDY NO. 119
+               CAMPUS WALKING DISTANCE
+============================================================
+Subject        : Data Structures and Algorithms - III
+Student        : Mohammed Saif Salmani
+Program        : B.Tech CSE 2024-28, Semester V
+Course outcome : CO5 | Tree distance queries and LCA
+============================================================
+
+The campus is modeled as an unweighted tree.
+Locations (vertices) are numbered from 1 to N.
+Each walking path (edge) has length 1.
+
+There is exactly one simple route between two locations,
+so the walking distance is the number of paths on it:
+
+  distance(u, v) = depth[u] + depth[v] - 2 * depth[LCA(u, v)]
+
+Parent and depth are computed with breadth-first search.
+LCA is computed with binary lifting so that every query
+is answered in O(log N) time after one preprocessing pass.
+
+------------------------------------------------------------
+Step 1 - Campus tree
+------------------------------------------------------------
+Enter one integer N, the number of locations.
+Then enter exactly N - 1 paths. Each path is two location
+numbers separated by a space, for example: 1 2
+A tree has no self-loop, no repeated path, and no cycle,
+and every location must be reachable from location 1.
+
+Enter the number of locations N (1 to 200000):
+  N must be between 1 and 200000. You entered -5.
+Enter the number of locations N (1 to 200000):
+  N must be between 1 and 200000. You entered 0.
+Enter the number of locations N (1 to 200000):
+
+A tree with 2 locations needs exactly 1 paths.
+Path 1 of 1:
+
+The graph is a tree.
+  Locations : 2
+  Paths     : 1
+  Check     : 1 edges, 1 component, no cycle.
+
+------------------------------------------------------------
+Step 2 - Precomputation
+------------------------------------------------------------
+Root used for parent and depth : location 1
+Any location could be the root. Distances would stay the same.
+Search used                    : iterative BFS
+Ancestor table columns         : 2  (jumps of 2^0 up to 2^1)
+
+Accepted paths, in the order entered:
+  1 -- 2
+
+Adjacency list (each undirected path is stored at both ends):
+  1 -> 2
+  2 -> 1
+
+Parent and depth (objective 2):
+  Location | Parent | Depth
+  ---------+--------+------
+         1 |      1 |     0
+         2 |      1 |     1
+
+Binary lifting table up[v][k] = ancestor 2^k steps above v:
+  Location | 2^0  | 2^1  |
+         1 |    1 |    1 |
+         2 |    1 |    1 |
+
+------------------------------------------------------------
+Step 3 - Walking-distance queries
+------------------------------------------------------------
+Enter Q, then Q lines. Each line is a pair of locations.
+The two locations may be the same. That distance is 0.
+
+Enter the number of queries Q (0 to 200000):
+
+Query 1 of 1 (two locations):
+
+------------------------------------------------------------
+Results
+------------------------------------------------------------
+Query 1
+  From location              : 1
+  To location                : 2
+  Lowest common ancestor     : 1
+  depth[1] = 0, depth[2] = 1, depth[LCA] = 0
+  distance(1, 2) = 0 + 1 - 2 * 0 = 1
+  Shortest walking distance  : 1 path
+
+Distance summary
+----------------
+Pair (1, 2) -> 1
+------------------------------------------------------------
+Algorithm note
+------------------------------------------------------------
+This run used N = 2, Q = 1, and 2 lifting columns.
+Binary lifting is used because the tree does not change
+and more than one pair may be asked.
+  Build the adjacency list     : O(N)
+  BFS for parent and depth     : O(N)
+  Binary lifting table         : O(N log N) time and space
+  Each LCA and each distance   : O(log N)
+  All queries together         : O(N log N + Q log N)
+A fresh BFS for every query would take O(N) per query,
+which is O(N * Q) for the whole run.
+Assumptions: the map is a static unweighted tree, the
+distance is an edge count, and locations are numbered 1 to N.
+
+------------------------------------------------------------
+Finished. Thank you.
+The distances above are shortest walks, measured in paths.
+------------------------------------------------------------
+

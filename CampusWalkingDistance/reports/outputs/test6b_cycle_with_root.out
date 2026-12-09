@@ -1,0 +1,54 @@
+
+============================================================
+                  CASE STUDY NO. 119
+               CAMPUS WALKING DISTANCE
+============================================================
+Subject        : Data Structures and Algorithms - III
+Student        : Mohammed Saif Salmani
+Program        : B.Tech CSE 2024-28, Semester V
+Course outcome : CO5 | Tree distance queries and LCA
+============================================================
+
+The campus is modeled as an unweighted tree.
+Locations (vertices) are numbered from 1 to N.
+Each walking path (edge) has length 1.
+
+There is exactly one simple route between two locations,
+so the walking distance is the number of paths on it:
+
+  distance(u, v) = depth[u] + depth[v] - 2 * depth[LCA(u, v)]
+
+Parent and depth are computed with breadth-first search.
+LCA is computed with binary lifting so that every query
+is answered in O(log N) time after one preprocessing pass.
+
+------------------------------------------------------------
+Step 1 - Campus tree
+------------------------------------------------------------
+Enter one integer N, the number of locations.
+Then enter exactly N - 1 paths. Each path is two location
+numbers separated by a space, for example: 1 2
+A tree has no self-loop, no repeated path, and no cycle,
+and every location must be reachable from location 1.
+
+Enter the number of locations N (1 to 200000):
+
+A tree with 4 locations needs exactly 3 paths.
+Path 1 of 3:
+Path 2 of 3:
+Path 3 of 3:
+
+Not a tree: distances were not calculated.
+The map is disconnected. Location 1 cannot reach: 4.
+Components found: 2.
+A cycle was detected while searching the map.
+A campus tree must be connected and must not contain a cycle.
+With exactly N - 1 paths and no duplicate edges, a disconnected
+map and a cycle occur together. Remove the extra loop so that
+every location has one route back to location 1.
+
+------------------------------------------------------------
+Stopped. The campus map must be a tree before distances
+can be calculated. Please run the program again.
+------------------------------------------------------------
+
